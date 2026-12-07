@@ -51,8 +51,7 @@
             "styles": ["src/styles.scss", "node_modules/intro.js/introjs.css"],
             "scripts": [
               "node_modules/save-svg-as-png/lib/saveSvgAsPng.js",
-              "node_modules/tinymce/tinymce.min.js",
-              "node_modules/intro.js/intro.js"
+              "node_modules/tinymce/tinymce.min.js"
             ],
             "extractLicenses": false,
             "sourceMap": true,
@@ -122,7 +121,7 @@
               "src/assets",
               "src/manifest.webmanifest"
             ],
-            "styles": ["src/styles.scss"],
+            "styles": ["src/styles.scss", "node_modules/intro.js/introjs.css"],
             "stylePreprocessorOptions": {
               "includePaths": ["."]
             },
