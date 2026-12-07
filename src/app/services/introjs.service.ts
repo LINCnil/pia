@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import introJs from 'intro.js/intro.js';
+import introJs from 'intro.js';
 
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
@@ -29,7 +29,7 @@ export class IntrojsService {
    * Prepare onboarding for the Dashboard page
    */
   private prepareDashboardOnBoarding(): void {
-    const INTROJS = introJs();
+    const INTROJS = introJs.tour();
     INTROJS.addStep({
       element: document.querySelector('.pia-newBlock-item.front'),
       tooltipClass: 'pia-onboarding-dashboard-1',
@@ -44,7 +44,7 @@ export class IntrojsService {
       </div>
       <div class='pia-onboarding-steps'>1/5</div>
     `,
-      position: 'right'
+      position: 'right',
     })
       .addStep({
         element: document.querySelector('.pia-cardsBlock.pia-editBlock.back'),
@@ -60,7 +60,7 @@ export class IntrojsService {
       </div>
       <div class='pia-onboarding-steps'>2/5</div>
     `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         element: document.querySelector('.pia-cardsBlock.pia-editBlock.back'),
@@ -76,7 +76,7 @@ export class IntrojsService {
       </div>
       <div class='pia-onboarding-steps'>3/5</div>
     `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         element: document.querySelector('.pia-cardsBlock.pia-editBlock.back'),
@@ -92,7 +92,7 @@ export class IntrojsService {
       </div>
       <div class='pia-onboarding-steps'>4/5</div>
     `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         element: document.querySelector('.pia-cardsBlock.pia-editBlock.back'),
@@ -108,15 +108,16 @@ export class IntrojsService {
       </div>
       <div class='pia-onboarding-steps'>5/5</div>
     `,
-        position: 'right'
+        position: 'right',
       })
-      .onbeforechange(targetElement => {
+      .onBeforeChange((targetElement) => {
         if (targetElement.classList.contains('back')) {
           const cardsToSwitch = document.getElementById('cardsSwitch');
           cardsToSwitch.classList.add('flipped');
         }
+        return true;
       })
-      .onexit(() => {
+      .onExit(() => {
         localStorage.setItem('onboardingDashboardConfirmed', 'true');
       })
       .setOption('keyboardNavigation', false)
@@ -143,7 +144,7 @@ export class IntrojsService {
    */
   private prepareEntryOnBoarding(): void {
     let i = 0;
-    const INTROJS = introJs();
+    const INTROJS = introJs.tour();
     INTROJS.addStep({
       tooltipClass: 'pia-onboarding-entry-1',
       element: document.querySelector('.pia-sectionsBlock'),
@@ -158,7 +159,7 @@ export class IntrojsService {
           </div>
           <div class='pia-onboarding-steps'>1/7</div>
         `,
-      position: 'right'
+      position: 'right',
     })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-2',
@@ -172,7 +173,7 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>2/7</div>
       `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-3',
@@ -186,7 +187,7 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>3/7</div>
       `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-4',
@@ -200,7 +201,7 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>4/7</div>
       `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-5',
@@ -214,7 +215,7 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>5/7</div>
       `,
-        position: 'right'
+        position: 'right',
       })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-6',
@@ -228,7 +229,7 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>6/7</div>
       `,
-        position: 'left'
+        position: 'left',
       })
       .addStep({
         tooltipClass: 'pia-onboarding-entry-7',
@@ -242,17 +243,18 @@ export class IntrojsService {
         </div>
         <div class='pia-onboarding-steps'>7/7</div>
       `,
-        position: 'left'
+        position: 'left',
       })
-      .onbeforechange(targetElement => {
+      .onBeforeChange((targetElement) => {
         if (targetElement.classList.contains('pia-rightSidebarBlock')) {
           if (i == 1) {
             this.entrySideViewChange.next('export');
           }
           i++;
         }
+        return true;
       })
-      .onexit(() => {
+      .onExit(() => {
         this.entrySideViewChange.next('knowledge');
         localStorage.setItem('onboardingEntryConfirmed', 'true');
       })
@@ -291,7 +293,7 @@ export class IntrojsService {
       stepsQuantity = stepsQuantity + 1;
     }
 
-    const INTROJS = introJs();
+    const INTROJS = introJs.tour();
     INTROJS.addStep({
       // Main evaluation block
       tooltipClass: 'pia-onboarding-evaluation-step-evaluationBlock',
@@ -307,7 +309,7 @@ export class IntrojsService {
           </div>
           <div class='pia-onboarding-steps'>1/${stepsQuantity}</div>
         `,
-      position: 'top'
+      position: 'top',
     });
     if (
       document.querySelectorAll('.pia-evaluationBlock-buttons button').length >
@@ -331,7 +333,7 @@ export class IntrojsService {
             </div>
             <div class='pia-onboarding-steps'>2/${stepsQuantity}</div>
           `,
-        position: 'top'
+        position: 'top',
       })
         .addStep({
           // "Action plan" button
@@ -350,7 +352,7 @@ export class IntrojsService {
               </div>
               <div class='pia-onboarding-steps'>3/${stepsQuantity}</div>
             `,
-          position: 'top'
+          position: 'top',
         })
         .addStep({
           // "Acceptable" button
@@ -370,7 +372,7 @@ export class IntrojsService {
               </div>
               <div class='pia-onboarding-steps'>4/${stepsQuantity}</div>
             `,
-          position: 'top'
+          position: 'top',
         });
       if (document.querySelector('.pia-status-info.evaluationsStatus > div')) {
         INTROJS.addStep({
@@ -390,7 +392,7 @@ export class IntrojsService {
                   </div>
                   <div class='pia-onboarding-steps'>5/${stepsQuantity}</div>
                 `,
-          position: 'bottom'
+          position: 'bottom',
         });
       }
     } else {
@@ -412,7 +414,7 @@ export class IntrojsService {
             </div>
             <div class='pia-onboarding-steps'>2/${stepsQuantity}</div>
           `,
-        position: 'top'
+        position: 'top',
       }).addStep({
         // "Acceptable" button
         tooltipClass:
@@ -431,7 +433,7 @@ export class IntrojsService {
                 </div>
                 <div class='pia-onboarding-steps'>3/${stepsQuantity}</div>
               `,
-        position: 'top'
+        position: 'top',
       });
       if (document.querySelector('.pia-status-info.evaluationsStatus > div')) {
         INTROJS.addStep({
@@ -451,11 +453,11 @@ export class IntrojsService {
                 </div>
                 <div class='pia-onboarding-steps'>4/${stepsQuantity}</div>
               `,
-          position: 'bottom'
+          position: 'bottom',
         });
       }
     }
-    INTROJS.onexit(() => {
+    INTROJS.onExit(() => {
       localStorage.setItem('onboardingEvaluationConfirmed', 'true');
     });
     INTROJS.setOption('exitOnOverlayClick', false)
@@ -481,7 +483,7 @@ export class IntrojsService {
    * Prepare onboarding for PIA homepage for validated PIAs
    */
   private prepareValidatedOnBoarding(): void {
-    const INTROJS = introJs();
+    const INTROJS = introJs.tour();
     INTROJS.addStep({
       tooltipClass: 'pia-onboarding-validated-1',
       element: document.querySelector('.pia-cardsBlock.pia-archiveBlock'),
@@ -496,7 +498,7 @@ export class IntrojsService {
                 </div>
                 <div class='pia-onboarding-steps'>1/2</div>
               `,
-      position: 'top'
+      position: 'top',
     }).addStep({
       tooltipClass: 'pia-onboarding-validated-2',
       element: document.querySelector('.pia-cardsBlock.pia-archiveBlock'),
@@ -511,10 +513,10 @@ export class IntrojsService {
                 </div>
                 <div class='pia-onboarding-steps'>2/2</div>
               `,
-      position: 'top'
+      position: 'top',
     });
 
-    INTROJS.onexit(() => {
+    INTROJS.onExit(() => {
       localStorage.setItem('onboardingValidatedConfirmed', 'true');
     })
       .setOption('exitOnOverlayClick', false)

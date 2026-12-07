@@ -151,6 +151,8 @@
 }
 // TOOLTIPS
 .introjs-tooltip {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   min-width: 230px !important;
   max-width: inherit !important;
   padding: 12px 14px 13px 12px !important;
@@ -191,11 +193,31 @@
     border-right-color: transparent !important;
   }
   .introjs-tooltiptext {
+    grid-column: 1 / -1;
+    padding: 0;
     color: white;
     text-align: center;
     b {
       text-transform: uppercase;
     }
+  }
+
+  .introjs-tooltip-header {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    min-height: 0;
+    margin-top: 14px;
+    padding: 0;
+  }
+  .introjs-skipbutton {
+    position: static;
+    width: auto;
+    height: auto;
+    line-height: inherit;
+    font-size: 13.5px;
+    font-weight: normal;
+    margin-right: 14px;
   }
 
   // BUTTONS
@@ -214,10 +236,15 @@
     }
   }
   .introjs-tooltipbuttons {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     margin-top: 14px;
+    padding: 0;
+    border: 0;
     .introjs-button {
       margin: 0;
       padding: 0;
